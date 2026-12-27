@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แพนด้าพาพูดจีน</title>
+<meta name="claude:search" content="A daily Mandarin Chinese practice game for a family, with simplified characters, pinyin and Thai meanings. Each player picks a profile, plays a short daily mission, studies word cards with audio, matches meanings, builds sentences from word tiles and practises saying sentences aloud. A red and gold game with a panda mascot, twelve levels with stars, daily streaks and a family leaderboard, like a flashcard or vocabulary quiz game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#1b1212);--card:light-dark(#ffffff,#2a1c1c);--ink:light-dark(#2b1a14,#fbeee6);--soft:light-dark(#7a5a4e,#cdb3a8);--line:light-dark(#f0dcd0,#45302c);--red:#d62828;--red2:light-dark(#b71c1c,#ff6b5e);--gold:#ffc233;--good:#1f9d55;--bad:#d62828;--goodbg:light-dark(#e3f7ea,#173a26);--badbg:light-dark(#fde5e3,#4a1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mitr,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:16px 16px 140px}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.05;margin:0 0 6px;font-weight:600}
+h2{font-size:22px;margin:22px 0 10px;font-weight:600}
+h3{font-size:18px;margin:22px 0 8px;font-weight:500}
+small{font-size:14px;color:var(--soft)}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 26px)}
+.hin{max-width:720px;margin:0 auto;padding:22px 16px 30px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.hin p{margin:0;opacity:.92}
+.art{flex:none;width:clamp(110px,30vw,170px);height:auto}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat{background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-size:15px}
+.stat b{color:var(--gold)}
+.bar{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:56px}
+.bar .back{min-height:44px;padding:0 12px;border-radius:12px;background:rgba(0,0,0,.18);color:#fff}
+.bar span{flex:1;font-weight:500}
+.prog{height:10px;background:rgba(255,255,255,.3);border-radius:9px;flex:1;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .3s}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:150px;justify-content:center}
+.pcard.add{border-style:dashed;font-size:32px;color:var(--red2)}
+.pcard.add b{font-size:17px}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:600;flex:none}
+.av.s{width:40px;height:40px;font-size:18px}
+.mission{background:var(--gold);color:#3a2200;border-radius:24px;padding:18px;margin-top:-6px;position:relative}
+.mission h2{margin:0 0 4px}
+.mission p{margin:0 0 12px}
+.big-btn{width:100%;min-height:56px;border-radius:16px;background:var(--red);color:#fff;font-size:20px;font-weight:500;box-shadow:0 4px 0 #8f1414}
+.big-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8f1414}
+.big-btn.alt{background:#3a2200;box-shadow:0 4px 0 #000}
+.week{display:flex;gap:6px;margin:12px 0 0}
+.week div{flex:1;text-align:center;font-size:13px}
+.week i{display:block;height:30px;border-radius:10px;background:rgba(58,34,0,.15);margin-bottom:3px}
+.week i.p{background:rgba(214,40,40,.45)}.week i.d{background:var(--red)}.week i.t{outline:2px solid #3a2200}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:120px}
+.lv .n{font-size:13px;color:var(--soft)}
+.lv .t{font-weight:500}
+.lv .zh{font-size:24px;color:var(--red2)}
+.lv .st{color:var(--gold);font-size:20px;letter-spacing:2px;-webkit-text-stroke:.5px #b88a00}
+.lv.lock{opacity:.45}
+.lv.now{border-color:var(--red)}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{display:flex;align-items:center;gap:10px}
+.rk .w{flex:1}
+.rk .b{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:3px}
+.rk .b i{display:block;height:100%;background:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn2{min-height:48px;padding:0 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:500}
+.btn2.ok{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.row>*{flex:1 1 140px}
+.modes{display:grid;gap:12px}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;text-align:left;min-height:72px}
+.mode .ic{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;font-size:22px}
+.mode .ic svg{width:26px;height:26px}
+.mode b{display:block}
+.mode .st{margin-left:auto;color:var(--gold);font-size:24px;-webkit-text-stroke:.5px #b88a00}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.wi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left}
+.wi .zh{font-size:20px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 14px;text-align:center;margin:8px 0 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ask{text-align:center;color:var(--soft);margin:14px 0 4px}
+.big{font-size:clamp(48px,16vw,76px);line-height:1.1}
+.big2{font-size:clamp(30px,9vw,44px);line-height:1.25}
+.huge{font-size:clamp(70px,24vw,120px);line-height:1.1}
+.th.big{font-size:clamp(28px,8vw,40px);font-weight:500}
+.py{font-size:22px;color:var(--red2)}
+.spk{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.spk svg{width:26px;height:26px}
+.spk.huge{width:auto;height:auto;padding:22px 30px;border-radius:999px;font-size:20px;display:flex;gap:10px;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;min-height:72px;padding:10px;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line)}
+.opt .zh{font-size:30px}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:3px solid}
+.fb>div{max-width:720px;margin:0 auto}
+.fb.good{background:var(--goodbg);border-color:var(--good)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb b{font-size:20px}
+.fb p{margin:4px 0 10px}
+.fb .zh{font-size:22px}
+.go{width:100%;min-height:54px;border-radius:16px;background:var(--red);color:#fff;font-size:19px;font-weight:500;margin-top:6px}
+.go:disabled{opacity:.4}
+.fb.good .go{background:var(--good)}
+.ansrow{min-height:76px;border-bottom:3px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;align-items:center}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 14px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line)}
+.tile .zh{font-size:26px;line-height:1.2}
+.tile small{font-size:13px}
+.tile.used{visibility:hidden}
+.hint{color:var(--soft)}
+.mic{width:100%;min-height:84px;border-radius:24px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;margin-top:6px}
+.mic svg{width:34px;height:34px}
+.mic.on{background:#3a2200;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(214,40,40,.25)}}
+.heard{min-height:32px;text-align:center;margin:10px 0}
+.heard .zh{font-size:22px}
+.note{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:12px 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:24px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card .th{font-size:24px}
+.cnt{color:var(--soft);font-size:14px}
+.ex{width:100%;border-top:2px dashed var(--line);margin-top:10px;padding-top:10px}
+.exb{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:14px}
+.exb .zh{font-size:24px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 4px}
+.btn2 svg{width:20px;height:20px;vertical-align:-4px;margin-right:4px}
+.next{background:var(--card);border:2px solid var(--red);border-radius:20px;padding:14px 16px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.next small{display:block}
+.sline{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.sline div{display:flex;flex-direction:column}
+.sline .zh{font-size:22px}
+.result{text-align:center}
+.result .stars{font-size:56px;color:var(--gold);-webkit-text-stroke:1px #b88a00;letter-spacing:6px}
+.result .num{font-size:52px;font-weight:600;color:var(--red2);line-height:1.1}
+form label{display:block;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.colors{display:flex;flex-wrap:wrap;gap:10px}
+.colors button{width:48px;height:48px;border-radius:50%;border:4px solid transparent}
+.colors button.sel{border-color:var(--ink)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.set .sw{width:58px;height:34px;border-radius:20px;background:var(--line);position:relative;flex:none}
+.set .sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.set .sw.on{background:var(--red)}.set .sw.on::after{left:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line)}
+.chips button.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.danger{color:var(--bad);border-color:var(--bad)}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#3a2200;color:#fff;padding:10px 16px;border-radius:14px;z-index:20;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.foot{color:var(--soft);font-size:14px;margin-top:30px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><main><h1>แพนด้าพาพูดจีน</h1><p>กำลังเปิดเกม...</p></main></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const use=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+
+/* ---------- เนื้อหา: [จีน, พินอิน, ไทย] / ประโยค: "คำ|พินอิน ..." (ช่องว่างในพินอินเขียนเป็น _), เครื่องหมาย, ไทย ---------- */
+const LV=[
+{n:"ทักทาย",w:[["你好","nǐ hǎo","สวัสดี"],["谢谢","xièxie","ขอบคุณ"],["不客气","bú kèqi","ไม่ต้องเกรงใจ"],["再见","zàijiàn","ลาก่อน"],["对不起","duìbuqǐ","ขอโทษ"],["没关系","méi guānxi","ไม่เป็นไร"],["老师","lǎoshī","ครู"],["早上好","zǎoshang hǎo","อรุณสวัสดิ์"]],
+ s:[["老师|lǎoshī 好|hǎo","！","สวัสดีค่ะ/ครับ คุณครู"],["谢谢|xièxie 你|nǐ","！","ขอบคุณนะ"],["我|wǒ 叫|jiào 小明|Xiǎo_Míng","。","ฉันชื่อเสี่ยวหมิง"],["明天|míngtiān 见|jiàn","！","พรุ่งนี้เจอกัน"]]},
+{n:"ตัวเลข",w:[["一","yī","หนึ่ง (1)"],["二","èr","สอง (2)"],["三","sān","สาม (3)"],["四","sì","สี่ (4)"],["五","wǔ","ห้า (5)"],["六","liù","หก (6)"],["七","qī","เจ็ด (7)"],["八","bā","แปด (8)"],["九","jiǔ","เก้า (9)"],["十","shí","สิบ (10)"]],
+ s:[["你|nǐ 几|jǐ 岁|suì","？","หนูอายุกี่ขวบ"],["我|wǒ 十|shí 岁|suì","。","ฉันอายุสิบขวบ"],["我|wǒ 有|yǒu 三|sān 本|běn 书|shū","。","ฉันมีหนังสือสามเล่ม"],["这|zhè 是|shì 五|wǔ 个|ge 苹果|píngguǒ","。","นี่คือแอปเปิลห้าลูก"]]},
+{n:"ครอบครัว",w:[["爸爸","bàba","พ่อ"],["妈妈","māma","แม่"],["哥哥","gēge","พี่ชาย"],["姐姐","jiějie","พี่สาว"],["弟弟","dìdi","น้องชาย"],["妹妹","mèimei","น้องสาว"],["爷爷","yéye","ปู่"],["奶奶","nǎinai","ย่า"]],
+ s:[["这|zhè 是|shì 我|wǒ 爸爸|bàba","。","นี่คือพ่อของฉัน"],["我|wǒ 爱|ài 妈妈|māma","。","ฉันรักแม่"],["我|wǒ 家|jiā 有|yǒu 四|sì 口|kǒu 人|rén","。","บ้านฉันมีสี่คน"],["你|nǐ 有|yǒu 哥哥|gēge 吗|ma","？","เธอมีพี่ชายไหม"]]},
+{n:"สีสัน",w:[["红色","hóngsè","สีแดง"],["蓝色","lánsè","สีน้ำเงิน"],["黄色","huángsè","สีเหลือง"],["绿色","lǜsè","สีเขียว"],["白色","báisè","สีขาว"],["黑色","hēisè","สีดำ"],["粉色","fěnsè","สีชมพู"],["颜色","yánsè","สี"]],
+ s:[["我|wǒ 喜欢|xǐhuan 红色|hóngsè","。","ฉันชอบสีแดง"],["天空|tiānkōng 是|shì 蓝色|lánsè 的|de","。","ท้องฟ้าเป็นสีน้ำเงิน"],["香蕉|xiāngjiāo 是|shì 黄色|huángsè 的|de","。","กล้วยเป็นสีเหลือง"],["你|nǐ 喜欢|xǐhuan 什么|shénme 颜色|yánsè","？","เธอชอบสีอะไร"]]},
+{n:"สัตว์",w:[["猫","māo","แมว"],["狗","gǒu","หมา"],["鱼","yú","ปลา"],["鸟","niǎo","นก"],["熊猫","xióngmāo","แพนด้า"],["大象","dàxiàng","ช้าง"],["老虎","lǎohǔ","เสือ"],["兔子","tùzi","กระต่าย"]],
+ s:[["我|wǒ 有|yǒu 一|yì 只|zhī 猫|māo","。","ฉันมีแมวหนึ่งตัว"],["熊猫|xióngmāo 很|hěn 可爱|kě'ài","。","แพนด้าน่ารักมาก"],["大象|dàxiàng 很|hěn 大|dà","。","ช้างตัวใหญ่มาก"],["小狗|xiǎo_gǒu 喜欢|xǐhuan 吃|chī 肉|ròu","。","ลูกหมาชอบกินเนื้อ"]]},
+{n:"อาหารและเครื่องดื่ม",w:[["米饭","mǐfàn","ข้าวสวย"],["面条","miàntiáo","บะหมี่"],["水","shuǐ","น้ำ"],["牛奶","niúnǎi","นม"],["苹果","píngguǒ","แอปเปิล"],["香蕉","xiāngjiāo","กล้วย"],["鸡蛋","jīdàn","ไข่ไก่"],["茶","chá","ชา"]],
+ s:[["我|wǒ 想|xiǎng 喝|hē 水|shuǐ","。","ฉันอยากดื่มน้ำ"],["我|wǒ 喜欢|xǐhuan 吃|chī 苹果|píngguǒ","。","ฉันชอบกินแอปเปิล"],["你|nǐ 吃饭|chī_fàn 了|le 吗|ma","？","กินข้าวหรือยัง"],["妈妈|māma 做|zuò 的|de 饭|fàn 很|hěn 好吃|hǎochī","。","อาหารที่แม่ทำอร่อยมาก"]]},
+{n:"โรงเรียน",w:[["学校","xuéxiào","โรงเรียน"],["学生","xuésheng","นักเรียน"],["书","shū","หนังสือ"],["笔","bǐ","ปากกา"],["朋友","péngyou","เพื่อน"],["同学","tóngxué","เพื่อนร่วมชั้น"],["上课","shàngkè","เข้าเรียน"],["中文","Zhōngwén","ภาษาจีน"]],
+ s:[["我|wǒ 是|shì 学生|xuésheng","。","ฉันเป็นนักเรียน"],["我|wǒ 在|zài 学|xué 中文|Zhōngwén","。","ฉันกำลังเรียนภาษาจีน"],["他|tā 是|shì 我|wǒ 的|de 好|hǎo 朋友|péngyou","。","เขาเป็นเพื่อนสนิทของฉัน"],["我们|wǒmen 八|bā 点|diǎn 上课|shàngkè","。","พวกเราเข้าเรียนแปดโมง"]]},
+{n:"วันและเวลา",w:[["今天","jīntiān","วันนี้"],["明天","míngtiān","พรุ่งนี้"],["昨天","zuótiān","เมื่อวาน"],["早上","zǎoshang","ตอนเช้า"],["晚上","wǎnshang","ตอนกลางคืน"],["星期","xīngqī","สัปดาห์"],["点","diǎn","โมง (นาฬิกา)"],["现在","xiànzài","ตอนนี้"]],
+ s:[["今天|jīntiān 星期|xīngqī 几|jǐ","？","วันนี้วันอะไร"],["现在|xiànzài 几|jǐ 点|diǎn","？","ตอนนี้กี่โมง"],["明天|míngtiān 我|wǒ 去|qù 学校|xuéxiào","。","พรุ่งนี้ฉันไปโรงเรียน"],["今天|jīntiān 天气|tiānqì 很|hěn 好|hǎo","。","วันนี้อากาศดีมาก"]]},
+{n:"คำกริยา",w:[["吃","chī","กิน"],["喝","hē","ดื่ม"],["看","kàn","ดู / อ่าน"],["听","tīng","ฟัง"],["说","shuō","พูด"],["去","qù","ไป"],["来","lái","มา"],["玩","wán","เล่น"],["睡觉","shuìjiào","นอนหลับ"]],
+ s:[["我们|wǒmen 一起|yìqǐ 玩|wán 吧|ba","！","มาเล่นด้วยกันเถอะ"],["我|wǒ 喜欢|xǐhuan 看|kàn 书|shū","。","ฉันชอบอ่านหนังสือ"],["你|nǐ 会|huì 说|shuō 中文|Zhōngwén 吗|ma","？","เธอพูดภาษาจีนได้ไหม"],["我|wǒ 要|yào 去|qù 睡觉|shuìjiào 了|le","。","ฉันจะไปนอนแล้ว"]]},
+{n:"ความรู้สึกและลักษณะ",w:[["大","dà","ใหญ่"],["小","xiǎo","เล็ก"],["好","hǎo","ดี"],["多","duō","มาก"],["少","shǎo","น้อย"],["高兴","gāoxìng","ดีใจ"],["漂亮","piàoliang","สวย"],["好吃","hǎochī","อร่อย"]],
+ s:[["我|wǒ 很|hěn 高兴|gāoxìng","。","ฉันดีใจมาก"],["她|tā 很|hěn 漂亮|piàoliang","。","เธอสวยมาก"],["这个|zhège 太|tài 大|dà 了|le","。","อันนี้ใหญ่เกินไป"],["认识|rènshi 你|nǐ 很|hěn 高兴|gāoxìng","。","ยินดีที่ได้รู้จัก"]]},
+{n:"ร่างกาย",w:[["头","tóu","หัว"],["眼睛","yǎnjing","ตา"],["耳朵","ěrduo","หู"],["鼻子","bízi","จมูก"],["嘴","zuǐ","ปาก"],["手","shǒu","มือ"],["脚","jiǎo","เท้า"],["肚子","dùzi","ท้อง"]],
+ s:[["我|wǒ 的|de 肚子|dùzi 疼|téng","。","ฉันปวดท้อง"],["请|qǐng 洗|xǐ 手|shǒu","。","กรุณาล้างมือ"],["我|wǒ 有|yǒu 两|liǎng 只|zhī 手|shǒu","。","ฉันมีสองมือ"],["熊猫|xióngmāo 的|de 眼睛|yǎnjing 是|shì 黑色|hēisè 的|de","。","ตาของแพนด้าเป็นสีดำ"]]},
+{n:"สถานที่และการเดินทาง",w:[["医院","yīyuàn","โรงพยาบาล"],["商店","shāngdiàn","ร้านค้า"],["公园","gōngyuán","สวนสาธารณะ"],["飞机","fēijī","เครื่องบิน"],["汽车","qìchē","รถยนต์"],["中国","Zhōngguó","ประเทศจีน"],["泰国","Tàiguó","ประเทศไทย"],["哪里","nǎlǐ","ที่ไหน"]],
+ s:[["你|nǐ 去|qù 哪里|nǎlǐ","？","เธอจะไปไหน"],["我|wǒ 是|shì 泰国|Tàiguó 人|rén","。","ฉันเป็นคนไทย"],["我们|wǒmen 去|qù 公园|gōngyuán 玩|wán 吧|ba","！","ไปเล่นที่สวนกันเถอะ"],["我|wǒ 想|xiǎng 去|qù 中国|Zhōngguó","。","ฉันอยากไปประเทศจีน"]]}
+];
+const PM={'！':'!','？':'?','。':'.'};
+const W=[];
+LV.forEach((l,i)=>{
+ l.words=l.w.map((a,j)=>{const o={id:i+'-'+j,zh:a[0],py:a[1],th:a[2],lv:i};W.push(o);return o});
+ l.sents=l.s.map((a,j)=>{const t=a[0].split(' ').map(x=>{const [z,p]=x.split('|');return {x:z,p:p.replace(/_/g,' ')}});
+  let py=t.map(x=>x.p).join(' ')+PM[a[1]];py=py.charAt(0).toUpperCase()+py.slice(1);
+  return {id:i+'-'+j,t,py,th:a[2],lv:i,zh:t.map(x=>x.x).join('')+a[1]}});
+});
+
+/* ---------- วันที่ ---------- */
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+
+/* ---------- ข้อมูลผู้เล่น ---------- */
+const COLORS=['#d62828','#f77f00','#2a9d8f','#3a86ff','#8338ec','#e0457b'];
+const KEY='panda-zh-v1';
+let S={p:{},cur:null,set:{slow:false,py:true,vc:'auto'}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.p=o.p||{};S.cur=o.cur||null;S.set=Object.assign(S.set,o.set||{})}}catch(e){}
+if(S.cur&&!S.p[S.cur])S.cur=null;
+const P=()=>S.p[S.cur];
+let DB=null,UID=null,sync='local',dirty=new Set(),tmr=null,writing=false;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(touch=true){const p=P();if(p&&touch){p.updated=Date.now();dirty.add(p.id)}persist();clearTimeout(tmr);tmr=setTimeout(flush,700)}
+async function flush(){if(!DB||!UID||writing)return;writing=true;
+ try{for(const id of [...dirty]){dirty.delete(id);const p=S.p[id],d=DB.doc('data/users/'+UID+'/'+id);
+  try{if(p)await d.set(JSON.parse(JSON.stringify(p)));else await d.delete();sync='cloud'}catch(e){dirty.add(id);sync='error';break}}}
+ finally{writing=false}}
+function newProfile(name,color){return {id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,color,xp:0,lv:{},wd:{},streak:0,last:'',md:[],days:{},all:false,learned:{},seen:{},updated:Date.now()}}
+const streakOf=p=>(p.last===today()||p.last===addDays(-1))?p.streak:0;
+function weekXP(p){const d=(new Date().getDay()+6)%7;let s=0;for(let k=0;k<=d;k++)s+=p.days[addDays(-k)]||0;return s}
+const starsOf=(p,i)=>p.lv[i]||[0,0,0];
+const unlocked=(p,i)=>p.all||i===0||!!starsOf(p,i-1)[0];
+const learned=(p,i)=>!!(p.learned&&p.learned[i])||starsOf(p,i).some(x=>x);
+const seenOf=p=>p.seen||(p.seen={});
+function exampleFor(w){const all=LV.flatMap(l=>l.sents);return all.find(s=>s.lv===w.lv&&s.zh.includes(w.zh))||all.find(s=>s.zh.includes(w.zh))||null}
+const curLevelOf=p=>{let c=0;for(let i=0;i<LV.length;i++)if(unlocked(p,i))c=i;return c};
+const totalStars=p=>Object.values(p.lv).reduce((a,s)=>a+s.reduce((x,y)=>x+y,0),0);
+
+/* ---------- เสียงอ่าน ---------- */
+let zhVoice=null,ctts=null;
+function pickVoice(){try{if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();
+ zhVoice=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|TW|yue/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang))||null}catch(e){}}
+pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+use('tts').then(t=>{ctts=t});
+function devSay(text,rate,voice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='zh-CN';u.rate=rate;speechSynthesis.speak(u);return true}catch(e){return false}}
+function clSay(text,slow){if(!ctts)return false;ctts.speak(text,{language:'zh-CN',rate:slow?0.7:0.95}).catch(e=>{const c=String(e&&(e.code||e.message)||e);if(!/viewer_stopped|stopped/.test(c))toast('เล่นเสียงไม่ได้ ลองแตะอีกครั้ง')});return true}
+function say(text,forceSlow){
+ const slow=forceSlow||S.set.slow,rate=slow?0.6:0.85,vc=S.set.vc;
+ if(vc==='cl'){if(clSay(text,slow))return;toast('เสียงของ Claude ยังไม่พร้อม ใช้เสียงเครื่องแทน')}
+ if(vc!=='cl'&&zhVoice){devSay(text,rate,zhVoice);return}
+ if(vc==='auto'&&clSay(text,slow))return;
+ if('speechSynthesis' in window){devSay(text,rate,null);return}
+ toast('เครื่องนี้ยังไม่มีเสียงภาษาจีน');
+}
+let ac=null;
+function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.connect(g);g.connect(ac.destination);o.type='triangle';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.1);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+
+/* ---------- ไมค์ (dictation) ---------- */
+let dict=null,micDenied=false,listening=false,heardFinal='',heardText='',lastScore=null;
+use('dictation').then(d=>{if(!d)return;dict=d;
+ try{d.onPartial(({text})=>{heardText=heardFinal+(text||'');showHeard()});
+ d.onFinal(({text})=>{heardFinal+=(text||'');heardText=heardFinal;showHeard()});
+ d.onState(({state})=>{if(state==='listening'){if(!listening){listening=true;render()}}else if(state==='idle'&&listening){listening=false;evalSpeech()}})}catch(e){}
+ if(scr==='sess')render()});
+const T2S='媽妈們们歡欢愛爱書书貓猫魚鱼鳥鸟學学說说謝谢見见對对關关係系師师認认識识興兴這这個个飯饭麵面條条蘋苹雞鸡紅红藍蓝黃黄綠绿顏颜歲岁幾几點点現现氣气聽听來来覺觉頭头腳脚醫医園园飛飞機机車车國国裡里嗎吗麼么爺爷會会隻只兩两東东寫写讀读買买長长門门問问間间號号誰谁從从給给讓让還还邊边進进過过種种喫吃猫猫';
+const TS={};for(let i=0;i<T2S.length;i+=2)TS[T2S[i]]=T2S[i+1];
+function han(s){s=String(s).replace(/10/g,'十').replace(/[0-9]/g,d=>'零一二三四五六七八九'[d]);return (s.match(/[\u3400-\u9fff]/g)||[]).map(c=>TS[c]||c).join('')}
+function sim(t,h){const a=[...t],b=[...h];if(!a.length||!b.length)return 0;const dp=new Array(b.length+1).fill(0);
+ for(const x of a){let prev=0;for(let j=1;j<=b.length;j++){const tmp=dp[j];dp[j]=x===b[j-1]?prev+1:Math.max(dp[j],dp[j-1]);prev=tmp}}return dp[b.length]/a.length}
+function showHeard(){const h=$('.heard');if(!h)return;h.textContent='';if(!heardText)return;h.append('ได้ยินว่า: ');const z=document.createElement('span');z.className='zh';z.textContent=heardText;h.append(z)}
+function micToggle(){if(!dict)return;
+ if(listening){dict.stop().catch(()=>{});return}
+ heardFinal='';heardText='';lastScore=null;listening=true;
+ let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
+ Promise.resolve(p).catch(e=>{listening=false;const c=String(e&&(e.code||e.message)||e);
+  if(/not_granted/.test(c)){micDenied=true;toast('ไม่ได้เปิดไมค์ ให้คะแนนตัวเองแทนได้')}else toast('เปิดไมค์ไม่ได้ ลองแตะอีกครั้ง');render()});
+ render()}
+function evalSpeech(){const it=ss&&ss.items[ss.i];if(!it||it.k!=='s'||ss.ans){render();return}
+ const tgt=han(it.s.zh),h=han(heardText);lastScore=h?sim(tgt,h):0;
+ if(lastScore>=0.7){ss.ans={ok:true,mic:true};ss.ok++;gain(15);beep(true)}
+ render()}
+
+/* ---------- เกม ---------- */
+let scr='home',curLv=0,ss=null,newColor=COLORS[0],confirmDel=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+function gain(n){const p=P();if(!p)return;p.xp+=n;const t=today();p.days[t]=(p.days[t]||0)+n;
+ for(const k of Object.keys(p.days))if(k<addDays(-40))delete p.days[k];if(ss)ss.xp+=n}
+function markWord(w,ok){const p=P(),r=p.wd[w.id]||{s:0,d:today()};if(ok){r.s=Math.min(5,r.s+1);r.d=addDays([1,1,2,4,7,14][r.s])}else{r.s=0;r.d=today()}p.wd[w.id]=r}
+function wordItem(w,type){const others=W.filter(x=>x!==w&&x.th!==w.th);let same=others.filter(x=>x.lv===w.lv);if(same.length<3)same=same.concat(others.filter(x=>x.lv!==w.lv));
+ const opts=shuffle([w,...pickN(same,3)]);return {k:'w',w,t:type||'ABC'[Math.floor(Math.random()*3)],opts}}
+function orderItem(s){const pool=s.t.map(x=>({x:x.x,p:x.p}));
+ if(s.lv>=2){const d=LV[s.lv].words.filter(w=>!s.t.some(x=>x.x===w.zh));if(d.length){const w=d[Math.floor(Math.random()*d.length)];pool.push({x:w.zh,p:w.py})}}
+ return {k:'o',s,pool:shuffle(pool),picked:[]}}
+const speakItem=s=>({k:'s',s});
+function begin(kind,lv,items){ss={kind,lv,items,i:0,ok:0,xp:0,ans:null};heardText='';heardFinal='';lastScore=null;go('sess');autoSay()}
+function autoSay(){const it=ss&&ss.items[ss.i];if(!it)return;if(it.k==='l'){seenOf(P())[it.w.id]=1;save()}if(it.k==='ls'){seenOf(P())['s'+it.s.id]=1;save()}
+ if((it.k==='w'&&it.t!=='C')||it.k==='l')say(it.w.zh);if(it.k==='s'||it.k==='ls')say(it.s.zh)}
+const isLearn=it=>it.k==='l'||it.k==='ls';
+function startLearn(lv){begin('learn',lv,[...LV[lv].words.map(w=>({k:'l',w})),...LV[lv].sents.map(s=>({k:'ls',s}))])}
+function startQuiz(lv){begin('quiz',lv,shuffle(LV[lv].words).map(w=>wordItem(w)))}
+function startOrder(lv){begin('order',lv,shuffle(LV[lv].sents).map(orderItem))}
+function startSpeak(lv){begin('speak',lv,LV[lv].sents.map(speakItem))}
+function startMission(){const p=P(),t=today(),cl=curLevelOf(p),U=LV.map((_,i)=>i).filter(i=>unlocked(p,i)),sn=seenOf(p);
+ const pool=W.filter(w=>U.includes(w.lv)),known=w=>!!(p.wd[w.id]||sn[w.id]);
+ const due=shuffle(pool.filter(w=>p.wd[w.id]&&p.wd[w.id].d<=t)).sort((a,b)=>p.wd[a.id].s-p.wd[b.id].s);
+ const fresh=LV[cl].words.filter(w=>!known(w)).concat(pool.filter(w=>w.lv!==cl&&!known(w))).slice(0,4);
+ const chosen=[];for(const w of [...due.slice(0,3),...fresh,...shuffle(pool.filter(known))]){if(chosen.length>=6)break;if(!chosen.includes(w))chosen.push(w)}
+ const quiz=chosen.map(w=>wordItem(w));let k=0;while(quiz.length<6&&chosen.length){quiz.push(wordItem(chosen[k%chosen.length]));k++}
+ const sp=shuffle(U.filter(i=>learned(p,i)).flatMap(i=>LV[i].sents)),own=shuffle(LV[cl].sents);
+ const os=[own[0],own[1]];const sk=sp.find(s=>!os.includes(s))||own[2]||own[0];
+ const ls=s=>sn['s'+s.id]?[]:[{k:'ls',s}];
+ const items=[...chosen.filter(w=>!known(w)).map(w=>({k:'l',w})),...quiz.slice(0,3),...ls(os[0]),orderItem(os[0]),...quiz.slice(3),...ls(os[1]),orderItem(os[1]),...(sk===os[0]||sk===os[1]?[]:ls(sk)),speakItem(sk)];
+ begin('mission',cl,items)}
+function answer(i){const it=ss.items[ss.i];if(ss.ans)return;const ok=it.opts[i]===it.w;ss.ans={i,ok};markWord(it.w,ok);if(ok){ss.ok++;gain(10)}beep(ok);save();render();setTimeout(()=>say(it.w.zh),300)}
+function pickTile(id){const it=ss.items[ss.i];if(ss.ans||it.picked.includes(id)||it.picked.length>=it.s.t.length)return;it.picked.push(id);render()}
+function unpick(k){const it=ss.items[ss.i];if(ss.ans)return;it.picked.splice(k,1);render()}
+function checkOrder(){const it=ss.items[ss.i];if(ss.ans)return;const ok=it.picked.map(id=>it.pool[id].x).join('')===it.s.t.map(x=>x.x).join('');
+ ss.ans={ok};if(ok){ss.ok++;gain(15)}beep(ok);save();render();if(!ok){const r=$('.ansrow');if(r)r.classList.add('shake')}setTimeout(()=>say(it.s.zh),300)}
+function selfRate(yes){if(ss.ans)return;if(listening&&dict){listening=false;dict.stop().catch(()=>{})}ss.ans={ok:yes,self:true};if(yes){ss.ok++;gain(10)}beep(yes);save();render()}
+function prevItem(){if(ss.i>0&&isLearn(ss.items[ss.i-1])){ss.i--;render();scrollTo(0,0);autoSay()}}
+function nextItem(){ss.ans=null;heardText='';heardFinal='';lastScore=null;ss.i++;if(ss.i>=ss.items.length){finish();return}render();scrollTo(0,0);autoSay()}
+function finish(){const p=P(),n=ss.items.filter(x=>!isLearn(x)).length,r={kind:ss.kind,ok:ss.ok,n,xp:ss.xp,newStar:false,streakUp:false};
+ if(ss.kind==='learn'){const first=!learned(p,ss.lv);p.learned=p.learned||{};p.learned[ss.lv]=1;if(first)gain(20);r.xp=ss.xp;r.first=first}
+ else if(ss.kind!=='mission'){const st=starsOf(p,ss.lv).slice(),k={quiz:0,order:1,speak:2}[ss.kind],need=ss.kind==='quiz'?Math.ceil(n*0.7):n-1;
+  if(ss.ok>=need&&!st[k]){st[k]=1;r.newStar=true;if(k===0&&ss.lv+1<LV.length&&!p.all)r.unlock=ss.lv+1}p.lv[ss.lv]=st}
+ else{const t=today();if(p.last!==t){p.streak=(p.last===addDays(-1)?p.streak:0)+1;p.last=t;p.md=(p.md||[]).filter(x=>x>=addDays(-40)).concat(t);r.streakUp=true;const before=ss.xp;gain(50);r.xp=ss.xp;r.bonus=ss.xp-before}}
+ ss.res=r;save();go('result')}
+
+/* ---------- ภาพ ---------- */
+const PANDA=`<svg class="art" viewBox="0 0 200 170" aria-hidden="true"><line x1="168" y1="0" x2="168" y2="20" stroke="#ffc233" stroke-width="3"/><rect x="146" y="20" width="44" height="58" rx="20" fill="#ff8a3d" stroke="#ffc233" stroke-width="3"/><rect x="152" y="16" width="32" height="8" rx="3" fill="#ffc233"/><rect x="152" y="74" width="32" height="8" rx="3" fill="#ffc233"/><path d="M162 82v22M168 82v26M174 82v22" stroke="#ffc233" stroke-width="2"/><text x="168" y="56" font-size="20" text-anchor="middle" fill="#fff" font-family="Noto Sans SC,sans-serif" font-weight="700">福</text><circle cx="40" cy="46" r="20" fill="#1c1c1c"/><circle cx="114" cy="46" r="20" fill="#1c1c1c"/><ellipse cx="77" cy="112" rx="58" ry="54" fill="#fff"/><ellipse cx="54" cy="104" rx="14" ry="18" fill="#1c1c1c" transform="rotate(-22 54 104)"/><ellipse cx="100" cy="104" rx="14" ry="18" fill="#1c1c1c" transform="rotate(22 100 104)"/><circle cx="57" cy="102" r="5" fill="#fff"/><circle cx="97" cy="102" r="5" fill="#fff"/><ellipse cx="77" cy="124" rx="8" ry="6" fill="#1c1c1c"/><path d="M68 136q9 9 18 0" stroke="#1c1c1c" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="38" cy="128" r="8" fill="#ff9bb0" opacity=".75"/><circle cx="116" cy="128" r="8" fill="#ff9bb0" opacity=".75"/></svg>`;
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const IC={learn:'<svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',quiz:'<span class="zh">字</span>',order:'<span class="zh">句</span>',speak:MIC};
+const spk=t=>`<button class="spk" data-a="say" data-t="${esc(t)}" aria-label="ฟังเสียง">${SPK}</button>`;
+const av=(p,s)=>`<span class="av ${s?'s':''}" style="background:${esc(p.color)}">${esc([...p.name][0]||'?')}</span>`;
+const stars=st=>st.map(x=>x?'★':'☆').join('');
+const bar=(title,back='dash')=>`<div class="bar"><button class="back" data-a="go" data-v="${back}">‹ กลับ</button><span>${title}</span></div>`;
+const PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','太棒了! เยี่ยมเลย','好! ดีมาก'];
+const fb=(ok,html)=>ok===undefined?'':`<div class="fb ${ok?'good':'bad'}"><div><b>${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'ยังไม่ถูก ไม่เป็นไร จำไว้นะ'}</b><p>${html}</p><button class="go" data-a="next">ต่อไป</button></div></div>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- หน้าจอ ---------- */
+function vHome(){const ps=Object.values(S.p);
+ return `<header class="hero"><div class="hin"><div><h1>แพนด้าพาพูดจีน</h1><p>ฝึกคำศัพท์และพูดภาษาจีนวันละนิด ทั้งบ้านเล่นด้วยกันได้</p></div>${PANDA}</div></header>
+ <main><h2>${ps.length?'วันนี้ใครจะเล่น':'เริ่มด้วยการสร้างคนเล่นคนแรก'}</h2><div class="who">${ps.map(p=>`<button class="pcard" data-a="pick" data-v="${esc(p.id)}">${av(p)}<b>${esc(p.name)}</b><small>${streakOf(p)} วันติดกัน · ${p.xp} XP</small></button>`).join('')}<button class="pcard add" data-a="go" data-v="newp">+<b>เพิ่มคนเล่น</b></button></div>
+ <p class="foot">ภาษาจีนกลาง ตัวอักษรตัวย่อ พร้อมพินอินและคำแปลไทย · 12 ด่าน ${W.length} คำ ${LV.length*4} ประโยค</p></main>`}
+function vNew(){return bar('เพิ่มคนเล่น','home')+`<main><form id="pf"><label for="pname">ชื่อเล่น</label><input type="text" id="pname" maxlength="16" autocomplete="off" placeholder="เช่น น้องมิว, พ่อ, ยาย" required>
+ <label>สีประจำตัว</label><div class="colors">${COLORS.map(c=>`<button type="button" class="${c===newColor?'sel':''}" style="background:${c}" data-a="color" data-v="${c}" aria-label="เลือกสี"></button>`).join('')}</div>
+ <div class="row" style="margin-top:22px"><button class="big-btn" type="submit">เริ่มเล่น</button></div></form></main>`}
+function vDash(){const p=P(),t=today(),done=p.last===t,cl=curLevelOf(p);
+ const d0=(new Date().getDay()+6)%7,days=['จ','อ','พ','พฤ','ศ','ส','อา'].map((n,k)=>{const dt=addDays(k-d0);return `<div><i class="${(p.md||[]).includes(dt)?'d':(p.days[dt]?'p':'')} ${dt===t?'t':''}"></i>${n}</div>`}).join('');
+ const ps=Object.values(S.p).map(x=>({x,w:weekXP(x)})).sort((a,b)=>b.w-a.w),mx=Math.max(1,...ps.map(o=>o.w));
+ return `<header class="hero"><div class="hin"><div><h1>你好, ${esc(p.name)}</h1><p>วันนี้มาฝึกภาษาจีนกัน</p><div class="stats"><span class="stat">ติดกัน <b>${streakOf(p)}</b> วัน</span><span class="stat"><b>${p.xp}</b> XP</span><span class="stat"><b>${totalStars(p)}</b> ดาว</span></div></div>${PANDA}</div></header>
+ <main><section class="mission"><h2>${done?'ภารกิจวันนี้สำเร็จแล้ว':'ภารกิจวันนี้'}</h2><p>${done?'เก่งมาก พรุ่งนี้มาต่ออีกนะ จะได้ไม่ขาดวัน ฝึกเพิ่มได้อีกรอบ':'เรียนคำใหม่ แล้วทายคำ 6 ข้อ เรียงประโยค 2 ข้อ และฝึกพูด 1 ประโยค ใช้เวลาราว 5 นาที'}</p>
+ <button class="big-btn ${done?'alt':''}" data-a="mission">${done?'ฝึกเพิ่มอีกรอบ':'เริ่มภารกิจ'}</button><div class="week">${days}</div></section>
+ ${learned(p,cl)?'':`<section class="next"><div><b>บทเรียนถัดไป: ด่าน ${cl+1} · ${LV[cl].n}</b><small>เรียนคำศัพท์ ${LV[cl].words.length} คำ และ ${LV[cl].sents.length} ประโยค ก่อนเล่นเกมของด่านนี้</small></div><button class="big-btn" data-a="lvlearn" data-v="${cl}">เริ่มเรียน</button></section>`}
+ <h2>แผนที่ด่าน</h2><div class="levels">${LV.map((l,i)=>{const u=unlocked(p,i);return `<button class="lv ${u?'':'lock'} ${i===cl&&u?'now':''}" data-a="lv" data-v="${i}" ${u?'':'disabled'}><span class="n">ด่าน ${i+1}${u?'':' · ล็อกอยู่'}</span><span class="t">${l.n}</span><span class="zh">${l.words.slice(0,3).map(w=>w.zh).join(' ')}</span><span class="st">${stars(starsOf(p,i))}</span></button>`}).join('')}</div>
+ <p class="foot">ได้ดาวดวงแรกของด่าน (ทายคำถูก 70% ขึ้นไป) ด่านถัดไปจะเปิด</p>
+ <h2>อันดับในบ้านสัปดาห์นี้</h2><div class="rank">${ps.map(o=>`<div class="rk">${av(o.x,1)}<div class="w"><b>${esc(o.x.name)}</b> <small>${o.w} XP · ติดกัน ${streakOf(o.x)} วัน</small><div class="b"><i style="width:${Math.round(o.w/mx*100)}%"></i></div></div></div>`).join('')}</div>
+ <div class="links"><button class="btn2" data-a="home">เปลี่ยนคนเล่น</button><button class="btn2" data-a="go" data-v="set">ตั้งค่าและเสียง</button></div></main>`}
+function vLevel(){const p=P(),l=LV[curLv],st=starsOf(p,curLv),ok=learned(p,curLv);
+ const m=(a,ic,t,sub,star,dis)=>`<button class="mode" data-a="${a}" ${dis?'disabled style="opacity:.45"':''}><span class="ic">${ic}</span><span><b>${t}</b><small>${sub}</small></span>${star===undefined?'':`<span class="st">${star===true?'✓':star?'★':'☆'}</span>`}</button>`;
+ const lock='เรียนให้ครบก่อนแล้วจะเปิดให้เล่น';
+ return bar('ด่าน '+(curLv+1)+' · '+l.n)+`<main><div class="modes">${m('learn',IC.learn,ok?'ทบทวนบทเรียน':'เริ่มเรียนด่านนี้','ดูทีละคำ '+l.words.length+' คำ และ '+l.sents.length+' ประโยค พร้อมเสียงอ่าน',ok?true:undefined)}
+ ${m('quiz',IC.quiz,'ด่านทายคำ',ok?'ถูก 70% ได้ดาว และเปิดด่านต่อไป':lock,st[0],!ok)}${m('order',IC.order,'ด่านเรียงประโยค',ok?'เรียงคำให้เป็นประโยค 4 ข้อ':lock,st[1],!ok)}${m('speak',IC.speak,'ด่านฝึกพูด',ok?'ฟังแล้วพูดตามทั้งประโยค 4 ข้อ':lock,st[2],!ok)}</div>
+ <h3>คำศัพท์ในด่านนี้</h3><div class="wlist">${l.words.map(w=>`<button class="wi" data-a="say" data-t="${w.zh}"><span><span class="zh">${w.zh}</span><br><small>${w.py} · ${esc(w.th)}</small></span></button>`).join('')}</div></main>`}
+function vWord(it){const w=it.w,a=ss.ans,py=S.set.py;let q='';
+ if(it.t==='A')q=`<p class="ask">คำนี้แปลว่าอะไร</p><div class="q"><div class="zh big">${w.zh}</div>${py?`<div class="py">${w.py}</div>`:''}${spk(w.zh)}</div>`;
+ if(it.t==='B')q=`<p class="ask">ฟังแล้วเลือกคำที่ได้ยิน</p><div class="q"><button class="spk huge" data-a="say" data-t="${w.zh}">${SPK}ฟังอีกครั้ง</button><button class="btn2" data-a="slow" data-t="${w.zh}">ฟังช้าๆ</button></div>`;
+ if(it.t==='C')q=`<p class="ask">ภาษาจีนพูดว่าอย่างไร</p><div class="q"><div class="th big">${w.th}</div></div>`;
+ const opts=it.opts.map((o,i)=>{let c='opt';if(a){if(o===w)c+=' right';else if(i===a.i)c+=' wrong'}
+  const lab=it.t==='A'?esc(o.th):`<span class="zh">${o.zh}</span>${it.t==='C'&&py?`<small>${o.py}</small>`:''}`;
+  return `<button class="${c}" data-a="opt" data-v="${i}" ${a?'disabled':''}>${lab}</button>`}).join('');
+ return q+`<div class="opts">${opts}</div>`+fb(a?a.ok:undefined,`<span class="zh">${w.zh}</span> ${w.py} แปลว่า ${w.th}`)}
+function vOrder(it){const s=it.s,a=ss.ans,py=S.set.py,tl=(o)=>`<span class="zh">${o.x}</span>${py?`<small>${o.p}</small>`:''}`;
+ return `<p class="ask">เรียงคำให้เป็นประโยคนี้</p><div class="q"><div class="th big">${s.th}</div>${spk(s.zh)}</div>
+ <div class="ansrow">${it.picked.map((id,k)=>`<button class="tile" data-a="untile" data-v="${k}" ${a?'disabled':''}>${tl(it.pool[id])}</button>`).join('')||'<span class="hint">แตะคำด้านล่างตามลำดับ แตะซ้ำเพื่อเอาออก</span>'}</div>
+ <div class="pool">${it.pool.map((o,id)=>{const u=it.picked.includes(id);return `<button class="tile ${u?'used':''}" data-a="tile" data-v="${id}" ${a||u?'disabled':''}>${tl(o)}</button>`}).join('')}</div>
+ ${a?'':`<button class="go" data-a="check" ${it.picked.length===s.t.length?'':'disabled'}>ตรวจคำตอบ</button>`}
+ ${fb(a?a.ok:undefined,`<span class="zh">${s.zh}</span><br>${s.py}`)}`}
+function vSpeak(it){const s=it.s,a=ss.ans,canMic=dict&&!micDenied;
+ let mic='';
+ if(canMic&&!a){const msg=listening?'กำลังฟัง... พูดจบแล้วแตะเพื่อหยุด':'แตะแล้วพูดตาม';
+  let hint='';if(lastScore!==null&&!listening)hint=`<p class="note">${lastScore>=0.4?'ใกล้แล้ว! ลองพูดช้าๆ ให้ครบทุกคำอีกครั้ง':'ยังฟังไม่ชัด ลองพูดใกล้ไมค์อีกนิด'} หรือถ้ามั่นใจว่าพูดได้ แตะ "ฉันพูดได้แล้ว"</p>`;
+  mic=`<button class="mic ${listening?'on':''}" data-a="mic">${MIC}<span>${msg}</span></button><div class="heard"></div>${hint}`}
+ else if(!a)mic=`<p class="note">ฟังตัวอย่าง แล้วพูดตามดังๆ 2 รอบ จากนั้นให้คะแนนตัวเองด้านล่าง${dict?'':' (ถ้าเปิดลิงก์นี้ใน Chrome แอปจะช่วยฟังเสียงพูดให้ได้)'}</p>`;
+ const res=a?fb(a.ok,a.ok?(a.mic?'ฟังออกชัดเจน ':'')+`<span class="zh">${s.zh}</span><br>${s.py}`:`ไม่เป็นไร ลองใหม่รอบหน้า<br><span class="zh">${s.zh}</span><br>${s.py}`):
+  `<div class="row"><button class="btn2 ok" data-a="self" data-v="1">ฉันพูดได้แล้ว</button><button class="btn2" data-a="self" data-v="0">ข้ามไปก่อน</button></div>`;
+ return `<p class="ask">ฟังแล้วพูดตามให้ครบประโยค</p><div class="q"><div class="zh big2">${s.zh}</div>${S.set.py?`<div class="py">${s.py}</div>`:''}<div class="th">${s.th}</div>
+ <div class="row" style="width:100%"><button class="btn2" data-a="say" data-t="${s.zh}">ฟังตัวอย่าง</button><button class="btn2" data-a="slow" data-t="${s.zh}">ฟังช้าๆ</button></div></div>${mic}${res}`}
+function vLearnCard(it){const back=ss.i>0&&isLearn(ss.items[ss.i-1]),nextLearn=ss.items[ss.i+1]&&isLearn(ss.items[ss.i+1]);
+ const nav=`<div class="row"><button class="btn2" data-a="prev" ${back?'':'disabled'}>ก่อนหน้า</button><button class="btn2 ok" data-a="next">${nextLearn||ss.i+1>=ss.items.length?'จำได้แล้ว ต่อไป':'จำได้แล้ว เริ่มเล่น'}</button></div>`;
+ const listen=t=>`<div class="row" style="width:100%"><button class="btn2" data-a="say" data-t="${t}">${SPK}ฟังอีกครั้ง</button><button class="btn2" data-a="slow" data-t="${t}">ฟังช้าๆ</button></div>`;
+ if(it.k==='l'){const w=it.w,ex=exampleFor(w);
+  return `<p class="ask">${ss.kind==='mission'?'คำใหม่วันนี้':'คำศัพท์ใหม่'} ฟังแล้วพูดตาม 2 รอบ</p><div class="card"><div class="zh huge">${w.zh}</div><div class="py">${w.py}</div><div class="th">${esc(w.th)}</div>${listen(w.zh)}
+  ${ex?`<div class="ex"><small>ตัวอย่างประโยค</small><button class="exb" data-a="say" data-t="${ex.zh}"><span class="zh">${ex.zh}</span><small>${ex.py}</small><span>${esc(ex.th)}</span></button></div>`:''}</div>${nav}`}
+ const s=it.s;
+ return `<p class="ask">ประโยคใหม่ ดูทีละคำแล้วฟังทั้งประโยค</p><div class="card"><div class="zh big2">${s.zh}</div><div class="py">${s.py}</div><div class="th">${esc(s.th)}</div>${listen(s.zh)}
+  <div class="parts">${s.t.map(x=>{const w=W.find(v=>v.zh===x.x);return `<button class="tile" data-a="say" data-t="${x.x}"><span class="zh">${x.x}</span><small>${x.p}</small>${w?`<small>${esc(w.th)}</small>`:''}</button>`}).join('')}</div><small>แตะแต่ละคำเพื่อฟังทีละคำ</small></div>${nav}`}
+function vSess(){const it=ss.items[ss.i],n=ss.items.length,title={quiz:'ด่านทายคำ',order:'ด่านเรียงประโยค',speak:'ด่านฝึกพูด',mission:'ภารกิจวันนี้',learn:'บทเรียน'}[ss.kind];
+ const body=isLearn(it)?vLearnCard(it):it.k==='w'?vWord(it):it.k==='o'?vOrder(it):vSpeak(it);
+ return `<div class="bar"><button class="back" data-a="quit" aria-label="ออก">✕</button><div class="prog" role="progressbar" aria-label="${title}" aria-valuenow="${ss.i}" aria-valuemax="${n}"><i style="width:${ss.i/n*100}%"></i></div><span style="flex:none">${ss.i+1}/${n}</span></div><main>${body}</main>`}
+function vResult(){const r=ss.res,p=P(),pct=r.n?r.ok/r.n:1;
+ if(r.kind==='learn')return `<header class="hero"><div class="hin"><div><h1>เรียนครบแล้ว!</h1><p>ด่าน ${ss.lv+1} · ${LV[ss.lv].n} · ${LV[ss.lv].words.length} คำ ${LV[ss.lv].sents.length} ประโยค</p></div>${PANDA}</div></header>
+ <main class="result">${r.first?`<div class="num">+${r.xp} XP</div><p>เปิดเกมของด่านนี้แล้ว ลองทายคำเพื่อเก็บดาวดวงแรกกัน</p>`:'<p>ทบทวนครบแล้ว พร้อมเล่นเกมของด่านนี้</p>'}<div class="row"><button class="big-btn" data-a="quiz">เล่นด่านทายคำ</button></div><div class="row"><button class="btn2" data-a="go" data-v="level">กลับหน้าด่าน</button><button class="btn2" data-a="go" data-v="dash">หน้าหลัก</button></div></main>`;
+ let msg=pct>=0.9?'เยี่ยมมาก!':pct>=0.7?'เก่งมาก!':pct>=0.4?'ดีขึ้นแล้ว ฝึกอีกนิด':'ไม่เป็นไร ลองใหม่อีกรอบนะ';
+ let extra='';
+ if(r.kind==='mission')extra=r.streakUp?`<p>ภารกิจวันนี้สำเร็จ ได้โบนัส ${r.bonus} XP<br>ตอนนี้เล่นติดกัน <b>${p.streak}</b> วันแล้ว</p>`:'<p>ฝึกเพิ่มเสร็จแล้ว ภารกิจวันนี้นับไปแล้ว</p>';
+ else extra=`<div class="stars">${stars(starsOf(p,ss.lv))}</div>${r.newStar?'<p>ได้ดาวดวงใหม่!</p>':''}${r.unlock!==undefined?`<p>เปิดด่าน ${r.unlock+1} · ${LV[r.unlock].n} แล้ว</p>`:''}${!r.newStar&&ss.kind==='quiz'&&!starsOf(p,ss.lv)[0]?'<p>ต้องถูกอย่างน้อย 70% จึงจะได้ดาว ลองดูบัตรคำก่อนแล้วเล่นใหม่</p>':''}`;
+ return `<header class="hero"><div class="hin"><div><h1>${msg}</h1><p>${esc(p.name)} ตอบถูก ${r.ok} จาก ${r.n} ข้อ</p></div>${PANDA}</div></header>
+ <main class="result"><div class="num">+${r.xp} XP</div>${extra}<div class="row"><button class="big-btn" data-a="go" data-v="dash">กลับหน้าหลัก</button></div>${r.kind!=='mission'?`<div class="row"><button class="btn2" data-a="again">เล่นด่านนี้อีกครั้ง</button><button class="btn2" data-a="go" data-v="level">เลือกโหมดอื่น</button></div>`:''}</main>`}
+function vSet(){const p=P(),sw=(a,v,on,t,s)=>`<button class="set" data-a="${a}" data-v="${v}" role="switch" aria-checked="${on}"><span><b>${t}</b><br><small>${s}</small></span><span class="sw ${on?'on':''}"></span></button>`;
+ const vname=zhVoice?('เสียงจีนในเครื่อง: '+esc(zhVoice.name)):'เครื่องนี้ไม่พบเสียงจีน';
+ return bar('ตั้งค่าและเสียง')+`<main>
+ ${sw('tog','py',S.set.py,'แสดงพินอิน','ปิดเมื่ออยากฝึกอ่านตัวอักษรจีนอย่างเดียว')}
+ ${sw('tog','slow',S.set.slow,'อ่านออกเสียงช้า','เหมาะกับเด็กเล็กหรือคนเพิ่งเริ่ม')}
+ ${sw('all','',!!p.all,'เปิดทุกด่านให้ '+esc(p.name),'สำหรับคนที่รู้พื้นฐานแล้ว ข้ามไปด่านยากได้เลย')}
+ <div class="set" style="display:block"><b>เสียงอ่าน</b><br><small>${vname}${ctts?' · มีเสียงของ Claude สำรอง':''}</small><div class="chips" style="margin-top:8px">${[['auto','อัตโนมัติ'],['dev','เสียงเครื่อง'],['cl','เสียง Claude']].map(([k,t])=>`<button class="${S.set.vc===k?'sel':''}" data-a="vc" data-v="${k}">${t}</button>`).join('')}</div>
+ <div class="row"><button class="btn2" data-a="say" data-t="你好！我是熊猫。">ทดสอบเสียง</button></div><small>ถ้าเสียงอ่านไม่ใช่ภาษาจีน ให้เพิ่มภาษาจีนใน Google Text-to-speech ของมือถือ หรือเลือก "เสียง Claude"</small></div>
+ <div class="set" style="display:block"><b>ไมค์สำหรับฝึกพูด</b><br><small>${dict&&!micDenied?'พร้อมใช้ แอปจะฟังแล้วบอกว่าพูดได้ครบไหม':'ยังใช้ไม่ได้ในหน้านี้ ระหว่างนี้ฝึกพูดแบบให้คะแนนตัวเองได้'}</small></div>
+ <div class="set" style="display:block"><b>การบันทึก</b><br><small>${sync==='cloud'?'บันทึกไว้ในบัญชี Claude แล้ว เปิดเครื่องอื่นด้วยบัญชีเดียวกันก็เห็นความคืบหน้า':sync==='error'?'บันทึกในบัญชีไม่สำเร็จ ตอนนี้เก็บไว้ในเครื่องนี้':'เก็บไว้ในเครื่องนี้'}</small></div>
+ ${confirmDel?`<div class="row"><button class="btn2 danger" data-a="delyes">ยืนยันลบ ${esc(p.name)} และคะแนนทั้งหมด</button><button class="btn2" data-a="delno">ยกเลิก</button></div>`:`<div class="row"><button class="btn2 danger" data-a="del">ลบโปรไฟล์ ${esc(p.name)}</button></div>`}
+ </main>`}
+function render(){const app=$('#app');if(scr!=='home'&&scr!=='newp'&&!P())scr='home';if(scr==='sess'&&!ss)scr='dash';if(scr==='result'&&!(ss&&ss.res))scr='dash';
+ app.innerHTML=({home:vHome,newp:vNew,dash:vDash,level:vLevel,sess:vSess,result:vResult,set:vSet}[scr]||vHome)();
+ if(scr==='sess')showHeard()}
+function go(s){scr=s;confirmDel=false;render();scrollTo(0,0)}
+function act(a,v,el){
+ switch(a){
+ case 'pick':S.cur=v;save(false);go('dash');break;
+ case 'go':go(v);break;
+ case 'home':S.cur=null;save(false);go('home');break;
+ case 'color':newColor=v;document.querySelectorAll('.colors button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v));break;
+ case 'lv':curLv=+v;go('level');break;
+ case 'lvlearn':curLv=+v;startLearn(curLv);break;
+ case 'learn':startLearn(curLv);break;
+ case 'prev':prevItem();break;
+ case 'say':say(el.dataset.t);break;
+ case 'slow':say(el.dataset.t,true);break;
+ case 'quiz':if(ss&&ss.res)curLv=ss.lv;startQuiz(curLv);break;
+ case 'order':startOrder(curLv);break;
+ case 'speak':startSpeak(curLv);break;
+ case 'mission':startMission();break;
+ case 'again':({quiz:startQuiz,order:startOrder,speak:startSpeak,learn:startLearn})[ss.kind](ss.lv);break;
+ case 'opt':answer(+v);break;
+ case 'next':nextItem();break;
+ case 'tile':pickTile(+v);break;
+ case 'untile':unpick(+v);break;
+ case 'check':checkOrder();break;
+ case 'mic':micToggle();break;
+ case 'self':selfRate(v==='1');break;
+ case 'quit':{const k=ss&&ss.kind;if(ss)curLv=ss.lv;if(listening&&dict){listening=false;dict.stop().catch(()=>{})}ss=null;go(k==='mission'?'dash':'level');break}
+ case 'tog':S.set[v]=!S.set[v];save(false);render();break;
+ case 'vc':S.set.vc=v;save(false);render();break;
+ case 'all':P().all=!P().all;save();render();break;
+ case 'del':confirmDel=true;render();break;
+ case 'delno':confirmDel=false;render();break;
+ case 'delyes':{const id=S.cur;delete S.p[id];dirty.add(id);S.cur=null;save(false);go('home');break}
+ }}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();act(b.dataset.a,b.dataset.v,b)});
+document.addEventListener('submit',e=>{e.preventDefault();const n=($('#pname').value||'').trim();if(!n){toast('ใส่ชื่อก่อนนะ');return}const p=newProfile(n.slice(0,16),newColor);S.p[p.id]=p;S.cur=p.id;save();go('dash')});
+
+/* ---------- ซิงก์กับบัญชี ---------- */
+(async()=>{const [db,user]=await Promise.all([use('db'),use('user')]);if(!db||!user)return;
+ try{UID=await user.id();if(!UID)return;DB=db;const snap=await db.collection('data/users/'+UID).get();const seen=new Set();
+  for(const d of (snap.docs||[])){const r=d.data&&d.data();if(!r||!r.id)continue;seen.add(r.id);const l=S.p[r.id];
+   if(!l||(r.updated||0)>(l.updated||0))S.p[r.id]=JSON.parse(JSON.stringify(r));else if((l.updated||0)>(r.updated||0))dirty.add(r.id)}
+  for(const id in S.p)if(!seen.has(id))dirty.add(id);
+  sync='cloud';persist();flush();if(scr==='home'||scr==='dash'||scr==='set')render()}catch(e){sync='error';if(scr==='set')render()}})();
+
+/* ---------- เริ่ม ---------- */
+const start=d=>{if(d&&d.cur&&S.p[d.cur])S.cur=d.cur;scr=S.cur?'dash':'home';render()};
+try{const h=window.claude&&window.claude.hot;if(h){h.snapshot(()=>({cur:S.cur}));h.ready(start)}else start({})}catch(e){start({})}
+}
+</script>
+</body>
+</html>
